@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soil Moisture Monitoring</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+    }
+    #dashboard {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px;
+    }
+    .info-box {
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .info-box h3 {
+      font-size: 1.5rem;
+      color: #4CAF50;
+    }
+    .info-box p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+    #translateButton, #troubleshootButton {
+      margin: 20px;
+      padding: 10px;
+      font-size: 1rem;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #troubleshoot {
+      margin: 20px;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+      display: none; /* Initially hidden */
+    }
+    #troubleshoot h3 {
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+    .troubleshoot-item {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-left: 5px solid #4CAF50;
+      background-color: #f9f9f9;
+      transition: background-color 0.3s ease;
+    }
+    .troubleshoot-item:hover {
+      background-color: #e9ffe9;
+    }
+    .troubleshoot-item strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #333;
+    }
+    #troubleshootText {
+      font-size: 1rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Soil Moisture Monitoring System</h1>
+    <p id="subtitle">Automated water pump control system for your plants</p>
+  </header>
+
+  <section id="dashboard">
+    <div class="info-box">
+      <h3 id="moistureLabel">Soil Moisture</h3>
+      <p id="moistureValue">1060...</p>
+    </div>
+
+    <div class="info-box">
+      <h3 id="pumpLabel">Pump Status</h3>
+      <p id="pumpStatus">on...</p>
+    </div>
+
+    <div class="info-box">
+      <h3 id="waterLevelLabel">Water Level</h3>
+      <p id="waterLevel">medium...</p>
+    </div>
+  </section>
+
+  <button id="troubleshootButton">Show Troubleshooting Tips</button>
+  <div id="troubleshoot">
+    <h3>Troubleshooting</h3>
+    <div id="troubleshootText"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 AGISENSE | Powered by Arduino</p>
+  </footer>
+
+  <button id="connectButton">Connect to Arduino</button>
+  <button id="translateButton">Translate to Tamil</button>
+
+  <script>
+    let port;
+    let reader;
+
+    // Function to connect to the Arduino via Web Serial API
+    async function connect() {
+      try {
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 9600 });
+        reader = port.readable.getReader();
+        readData();
+        console.log("Connected to Arduino");
+        
+        // Start the automatic data refresh
+        setInterval(updateData, 5000); // Update every 5 seconds
+      } catch (err) {
+        console.error('Failed to connect: ', err);
+      }
+    }
+
+    // Function to read the data from the Arduino
+    async function readData() {
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) {
+            reader.releaseLock();
+            break;
+          }
+          if (value) {
+            let text = new TextDecoder().decode(value);
+            console.log("Received data:", text); // Log the raw data
+            parseData(text);
+          }
+        }
+      } catch (err) {
+        console.error('Reading error: ', err);
+      }
+    }
+
+    // Function to parse the incoming JSON data
+    function parseData(text) {
+      try {
+        let data = JSON.parse(text);
+        document.getElementById('moistureValue').innerText = data.moisture;
+        document.getElementById('pumpStatus').innerText = data.pump;
+        document.getElementById('waterLevel').innerText = data.waterLevel;
+      } catch (err) {
+        console.error('Parsing error: ', err);
+      }
+    }
+
+    // Function to automatically update data every 5 seconds
+    async function updateData() {
+      if (port) {
+        const encoder = new TextEncoder();
+        await port.writable.getWriter().write(encoder.encode("GET_DATA\n")); // Request data from Arduino
+      }
+    }
+
+    // Function to display troubleshooting tips with animation
+    async function displayTroubleshootingTips() {
+      const tips = [
+        "Connection Issues: Ensure the Arduino is connected and powered on. Try reconnecting via the 'Connect to Arduino' button.",
+        "No Data Displayed: Check the serial connection and ensure the Arduino is sending data correctly.",
+        "Pump Not Working: Verify the wiring of the pump and check if the power supply is adequate.",
+        "Inaccurate Moisture Readings: Make sure the soil moisture sensor is properly inserted into the soil."
+      ];
+      
+      let textArea = document.getElementById('troubleshootText');
+      textArea.innerText = ""; // Clear previous text
+      document.getElementById('troubleshoot').style.display = "block"; // Show the troubleshooting section
+
+      for (const tip of tips) {
+        const item = document.createElement('div');
+        item.className = 'troubleshoot-item';
+
+        // Letter by letter animation for each tip
+        for (let char of tip) {
+          item.innerText += char; // Add each character
+          await new Promise(resolve => setTimeout(resolve, 50)); // Delay for animation effect
+        }
+        textArea.appendChild(item); // Append the item to the troubleshooting text area
+      }
+    }
+
+    // Function to translate text to Tamil
+    function translateToTamil() {
+      document.getElementById('title').innerText = "மண் ஈரப்பதம் கண்காணிப்பு அமைப்பு";
+      document.getElementById('subtitle').innerText = "உங்கள் தாவரங்களுக்கு தானாகவே நீர் பம்ப் கட்டுப்பாட்டு அமைப்பு";
+      document.getElementById('moistureLabel').innerText = "மண் ஈரப்பதம்";
+      document.getElementById('pumpLabel').innerText = "பம்ப் நிலை";
+      document.getElementById('waterLevelLabel').innerText = "நீர் மட்டம்";
+      document.getElementById('connectButton').innerText = "ஆர்டினோவை இணைக்கவும்";
+      document.getElementById('translateButton').innerText = "ஆங்கிலம் மீள்க";
+      document.getElementById('moistureValue').innerText = "செய்தி ஏற்கிறேன்...";
+      document.getElementById('pumpStatus').innerText = "செய்தி ஏற்கிறேன்...";
+      document.getElementById('waterLevel').innerText = "செய்தி ஏற்கிறேன்...";
+      
+      // Troubleshoot Section Translation
+      document.getElementById('troubleshoot').querySelector('h3').innerText = "பிரச்சினைகளை தீர்க்குதல்";
+      document.getElementById('troubleshootButton').innerText = "பிரச்சினைகளை தீர்க்கவும்";
+      const troubleshootItems = document.querySelectorAll('#troubleshootText');
+      troubleshootItems[0].innerText = ""; // Clear previous text
+    }
+
+    // Function to reset text to English
+    function resetToEnglish() {
+      document.getElementById('title').innerText = "Soil Moisture Monitoring System";
+      document.getElementById('subtitle').innerText = "Automated water pump control system for your plants";
+      document.getElementById('moistureLabel').innerText = "Soil Moisture";
+      document.getElementById('pumpLabel').innerText = "Pump Status";
+      document.getElementById('waterLevelLabel').innerText = "Water Level";
+      document.getElementById('connectButton').innerText = "Connect to Arduino";
+      document.getElementById('translateButton').innerText = "Translate to Tamil";
+      document.getElementById('moistureValue').innerText = "Loading...";
+      document.getElementById('pumpStatus').innerText = "Loading...";
+      document.getElementById('waterLevel').innerText = "Loading...";
+      
+      // Troubleshoot Section Reset
+      document.getElementById('troubleshoot').querySelector('h3').innerText = "Troubleshooting";
+      document.getElementById('troubleshootButton').innerText = "Show Troubleshooting Tips";
+      const troubleshootItems = document.querySelectorAll('#troubleshootText');
+      troubleshootItems[0].innerText = ""; // Clear previous text
+    }
+
+    document.getElementById('connectButton').addEventListener('click', connect);
+    document.getElementById('troubleshootButton').addEventListener('click', displayTroubleshootingTips);
+    document.getElementById('translateButton').addEventListener('click', function() {
+      if (this.innerText === "Translate to Tamil") {
+        translateToTamil();
+      } else {
+        resetToEnglish();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+

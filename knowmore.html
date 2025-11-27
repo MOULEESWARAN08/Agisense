@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Cultivation - Patta/Survey Number Entry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .translate {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .translate select {
+            padding: 5px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .cultivation-process {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        .cultivation-process ul {
+            padding-left: 20px;
+        }
+    </style>
+    <script>
+        function translateLanguage() {
+            const language = document.getElementById('language').value;
+            if (language === 'tamil') {
+                document.getElementById('title').innerText = 'நெல் சாகுபடி - பட்டா / கணக்கெடுப்பு எண் பதிவு';
+                document.getElementById('enterPatta').innerText = 'பட்டா / கணக்கெடுப்பு எண் உள்ளிடவும்';
+                document.getElementById('submit').innerText = 'சமர்ப்பிக்கவும்';
+                document.getElementById('cultivationTitle').innerText = 'நெல் சாகுபடி செயல்முறை';
+                document.getElementById('cultivationSteps').innerHTML = `
+                    <p>நெல் சாகுபடி செய்ய, கீழே உள்ள படிநிலைகளை பின்பற்றவும்:</p>
+                    <ol>
+                        <li><strong>நீர்ப்பாசனம்:</strong> நெற்பயிருக்கு அதிகமான நீர்ப்பாசனம் தேவைப்படுகிறது. ஒரு நாளைக்கு சுமார் 3000-5000 லிட்டர் நீர் தேவைப்படுகிறது.</li>
+                        <li><strong>நாற்று நடுதல்:</strong> சாகுபடி செய்ய, முதலில் நாற்றை வளர்த்து, பின்னர் அதை வயலில் நடவு செய்ய வேண்டும். நடவு செய்ய ஏப்ரல் - ஜூன் மாதங்கள் சரியானது.</li>
+                        <li><strong>உரமூட்டல்:</strong> சரியான அளவில் உரம் கொடுப்பது பயிரின் வளர்ச்சிக்கு முக்கியம்.</li>
+                        <li><strong>பயிர் பராமரிப்பு:</strong> பயிர் வளர்ச்சி மற்றும் களைகளை கட்டுப்படுத்த துல்லியமாக பராமரிக்க வேண்டும்.</li>
+                        <li><strong>அறுவடை:</strong> நெல் செறிவாக வளர்ந்த பின்பு அறுவடைக்கு 4-5 மாதங்கள் ஆகும். அறுவடை செய்ய ஒக்டோபர் - நவம்பர் மாதங்கள் சரியானது.</li>
+                    </ol>
+                `;
+            } else {
+                document.getElementById('title').innerText = 'Rice Cultivation - Patta/Survey Number Entry';
+                document.getElementById('enterPatta').innerText = 'Enter Patta/Survey Number';
+                document.getElementById('submit').innerText = 'Submit';
+                document.getElementById('cultivationTitle').innerText = 'Rice Cultivation Process';
+                document.getElementById('cultivationSteps').innerHTML = `
+                    <p>Follow these steps to grow rice:</p>
+                    <ol>
+                        <li><strong>Irrigation:</strong> Rice requires a lot of water. Around 3000-5000 liters of water is needed per day.</li>
+                        <li><strong>Seedling Transplantation:</strong> Begin by growing seedlings, which are later transplanted into the field. The ideal months for sowing are April to June.</li>
+                        <li><strong>Fertilization:</strong> Applying fertilizers in the correct amounts is crucial for healthy crop growth.</li>
+                        <li><strong>Weed Control:</strong> Regularly managing weeds ensures better crop growth and yield.</li>
+                        <li><strong>Harvesting:</strong> Rice is typically ready for harvesting 4-5 months after planting. The best time for harvesting is October to November.</li>
+                    </ol>
+                `;
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Prevent the form from submitting the traditional way
+            const pattaNumber = document.querySelector('input[name="pattaNumber"]').value;
+            if (pattaNumber === '34') {
+                window.location.href = '34.html';
+            } else if (pattaNumber === '54') {
+                window.location.href = '54.html';
+            } else {
+                alert('Invalid Patta/Survey Number');
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="header">
+        <h1 id="title">Rice Cultivation - Patta/Survey Number Entry</h1>
+    </div>
+
+    <div class="container">
+        <div class="translate">
+            <label for="language">Translate: </label>
+            <select id="language" onchange="translateLanguage()">
+                <option value="english">English</option>
+                <option value="tamil">தமிழ்</option>
+            </select>
+        </div>
+
+        <h2 id="enterPatta">Enter Patta/Survey Number</h2>
+        <form onsubmit="handleFormSubmit(event)">
+            <input type="text" name="pattaNumber" placeholder="Patta/Survey Number" required>
+            <button type="submit" id="submit">Submit</button>
+        </form>
+
+        <h2 id="cultivationTitle">Rice Cultivation Process</h2>
+        <div class="cultivation-process" id="cultivationSteps">
+            <p>Follow these steps to grow rice:</p>
+            <ol>
+                <li><strong>Irrigation:</strong> Rice requires a lot of water. Around 3000-5000 liters of water is needed per day.</li>
+                <li><strong>Seedling Transplantation:</strong> Begin by growing seedlings, which are later transplanted into the field. The ideal months for sowing are April to June.</li>
+                <li><strong>Fertilization:</strong> Applying fertilizers in the correct amounts is crucial for healthy crop growth.</li>
+                <li><strong>Weed Control:</strong> Regularly managing weeds ensures better crop growth and yield.</li>
+                <li><strong>Harvesting:</strong> Rice is typically ready for harvesting 4-5 months after planting. The best time for harvesting is October to November.</li>
+            </ol>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+

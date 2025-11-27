@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effective Water Irrigation in Thanjavur</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f8ff;
+            color: #333;
+        }
+        header {
+            background: #2e8b57;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #2e8b57;
+            font-weight: bold;
+        }
+        section {
+            padding: 20px;
+            margin: 0 15px;
+        }
+        .content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .content div {
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 30%;
+            min-width: 250px;
+        }
+        footer {
+            background: #2e8b57;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 20px;
+        }
+        .water-resources, .weather-alerts {
+            margin: 20px 15px;
+        }
+        .water-resources select, .weather-alerts select {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            max-width: 300px;
+        }
+        .resource-info, .weather-info {
+            display: none;
+            margin-top: 15px;
+            background: #e0f7fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .sprinkler-calc {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e0f7fa;
+            border-radius: 5px;
+        }
+        .sprinkler-calc input {
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 10px;
+        }
+        .sprinkler-calc button {
+            padding: 10px 20px;
+            background: #2e8b57;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .sprinkler-calc button:hover {
+            background: #3cb371;
+        }
+        .sprinkler-result, .weather-result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .language-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .alert-button {
+            background: #2e8b57;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .alert-button:hover {
+            background: #3cb371;
+        }
+        .read-aloud-button {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .read-aloud-button:hover {
+            background: #ff7043;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="title">Effective Water Irrigation in Thanjavur District</h1>
+        <p id="subtitle">Strategies and Solutions for Sustainable Agriculture</p>
+    </header>
+
+    <div class="language-toggle">
+        <button onclick="switchLanguage('en')">English</button>
+        <button onclick="switchLanguage('ta')">தமிழ்</button>
+    </div>
+
+    <nav>
+        <a href="#methods" id="nav-methods">Irrigation Methods</a>
+        <a href="#crops" id="nav-crops">Suitable Crops</a>
+        <a href="#water-resources" id="nav-water-resources">Water Resources</a>
+        <a href="#weather-alerts" id="nav-weather-alerts">Weather Alerts</a>
+    </nav>
+
+    <section id="methods">
+        <h2 id="methods-title">Irrigation Methods</h2>
+        <div class="content">
+            <div>
+                <h3 id="drip-irrigation-title">Drip Irrigation</h3>
+                <p id="drip-irrigation-description">Drip irrigation is a highly efficient method that delivers water directly to the plant roots, minimizing water wastage.</p>
+                <button class="read-aloud-button" onclick="readAloud('drip-irrigation-description')">Read Aloud</button>
+            </div>
+            <div>
+                <h3 id="sprinkler-irrigation-title">Sprinkler Irrigation</h3>
+                <p id="sprinkler-irrigation-description">Sprinkler systems distribute water evenly across fields, making it ideal for areas with undulating terrain.</p>
+                <button class="read-aloud-button" onclick="readAloud('sprinkler-irrigation-description')">Read Aloud</button>
+            </div>
+            <div>
+                <h3 id="surface-irrigation-title">Surface Irrigation</h3>
+                <p id="surface-irrigation-description">Surface irrigation involves distributing water over the soil surface by gravity flow. This method is traditional but still widely used.</p>
+                <button class="read-aloud-button" onclick="readAloud('surface-irrigation-description')">Read Aloud</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="crops">
+        <h2 id="crops-title">Suitable Crops</h2>
+        <div class="content">
+            <div>
+                <h3 id="paddy-title">Paddy</h3>
+                <p id="paddy-description">Paddy is the staple crop in Thanjavur, requiring extensive water management for optimal yield.</p>
+                <button class="read-aloud-button" onclick="readAloud('paddy-description')">Read Aloud</button>
+                <div class="sprinkler-calc">
+                    <label for="areaInput" id="area-label">Enter the area cultivated (in cents):</label>
+                    <input type="number" id="areaInput" placeholder="e.g., 50">
+                    <button onclick="calculateSprinklers()" id="calc-button">Calculate Sprinklers Needed</button>
+                    <div id="sprinklerResult" class="sprinkler-result"></div>
+                    <div id="timingResult" class="sprinkler-result"></div>
+                    <div id="furrowResult" class="sprinkler-result"></div>
+                </div>
+            </div>
+            <div>
+                <h3 id="banana-title">Banana</h3>
+                <p id="banana-description">Banana cultivation benefits from regulated irrigation, ensuring consistent growth and quality produce.</p>
+                <button class="read-aloud-button" onclick="readAloud('banana-description')">Read Aloud</button>
+            </div>
+            <div>
+                <h3 id="sugarcane-title">Sugarcane</h3>
+                <p id="sugarcane-description">Sugarcane requires a significant amount of water, and efficient irrigation systems can boost production.</p>
+                <button class="read-aloud-button" onclick="readAloud('sugarcane-description')">Read Aloud</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="water-resources">
+        <h2 id="water-resources-title">Available Water Resources</h2>
+        <div class="water-resources">
+            <label for="resourceSelect" id="resource-label">Select a Water Resource:</label>
+            <select id="resourceSelect">
+                <option value="" disabled selected>Select a resource</option>
+                <option value="dam" id="dam-option">Dam</option>
+                <option value="canal" id="canal-option">Canal</option>
+                <option value="pond" id="pond-option">Pond</option>
+            </select>
+        </div>
+        
+        <div id="damInfo" class="resource-info">
+            <h3 id="dam-title">Dam Information</h3>
+            <p><strong id="dam-water-available">Water Available:</strong> 150 million liters</p>
+            <p><strong id="dam-opening-time">Opening Time:</strong> 10:00 AM</p>
+            <p><strong id="dam-release">Water Release:</strong> 5 million liters</p>
+            <button class="read-aloud-button" onclick="readAloud('dam-info')">Read Aloud</button>
+        </div>
+        <div id="canalInfo" class="resource-info">
+            <h3 id="canal-title">Canal Information</h3>
+            <p><strong id="canal-water-available">Water Available:</strong> 80 million liters</p>
+            <p><strong id="canal-opening-time">Opening Time:</strong> 11:00 AM</p>
+            <p><strong id="canal-release">Water Release:</strong> 3 million liters</p>
+            <button class="read-aloud-button" onclick="readAloud('canal-info')">Read Aloud</button>
+        </div>
+        <div id="pondInfo" class="resource-info">
+            <h3 id="pond-title">Pond Information</h3>
+            <p><strong id="pond-water-available">Water Available:</strong> 30 million liters</p>
+            <p><strong id="pond-opening-time">Opening Time:</strong> 9:00 AM</p>
+            <p><strong id="pond-release">Water Release:</strong> 1 million liters</p>
+            <button class="read-aloud-button" onclick="readAloud('pond-info')">Read Aloud</button>
+        </div>
+    </section>
+
+    <section id="weather-alerts">
+        <h2 id="weather-alerts-title">Weather Alerts</h2>
+        <div class="weather-alerts">
+            <label for="weatherSelect" id="weather-label">Select a Weather Alert:</label>
+            <select id="weatherSelect">
+                <option value="" disabled selected>Select an alert</option>
+                <option value="rain" id="rain-option">Rain</option>
+                <option value="drought" id="drought-option">Drought</option>
+                <option value="storm" id="storm-option">Storm</option>
+            </select>
+            <button class="alert-button" onclick="showWeatherAlert()">Show Weather Alert</button>
+        </div>
+
+        <div id="weatherAlertInfo" class="weather-info">
+            <p id="weatherAlertMessage"></p>
+            <button class="read-aloud-button" onclick="readAloud('weatherAlertMessage')">Read Aloud</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Effective Water Irrigation. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function switchLanguage(lang) {
+            if (lang === 'ta') {
+                document.getElementById('title').innerText = 'தஞ்சாவூர் மாவட்டத்தில் நீர் சாதகமான விளைவு';
+                document.getElementById('subtitle').innerText = 'தரமான விவசாயத்திற்கு திட்டங்கள் மற்றும் தீர்வுகள்';
+                document.getElementById('methods-title').innerText = 'வெயில் முறைகள்';
+                document.getElementById('crops-title').innerText = 'பரந்தங்களைப் பொருந்தும் பயிர்கள்';
+                document.getElementById('water-resources-title').innerText = 'எந்தப் பயனுள்ள நீர் வளங்கள்';
+                document.getElementById('weather-alerts-title').innerText = 'வானிலை எச்சரிக்கைகள்';
+                document.getElementById('area-label').innerText = 'மலையில் பரப்பளவு (சென்ட்):';
+                document.getElementById('dam-title').innerText = 'ஆணையின தகவல்';
+                document.getElementById('canal-title').innerText = 'நகர்வு தகவல்';
+                document.getElementById('pond-title').innerText = 'ஆறு தகவல்';
+                document.getElementById('weather-label').innerText = 'வானிலை எச்சரிக்கையைத் தேர்ந்தெடுக்கவும்:';
+                document.getElementById('calc-button').innerText = 'எண்களை கணிக்கவும்';
+            } else {
+                document.getElementById('title').innerText = 'Effective Water Irrigation in Thanjavur District';
+                document.getElementById('subtitle').innerText = 'Strategies and Solutions for Sustainable Agriculture';
+                document.getElementById('methods-title').innerText = 'Irrigation Methods';
+                document.getElementById('crops-title').innerText = 'Suitable Crops';
+                document.getElementById('water-resources-title').innerText = 'Available Water Resources';
+                document.getElementById('weather-alerts-title').innerText = 'Weather Alerts';
+                document.getElementById('area-label').innerText = 'Enter the area cultivated (in cents):';
+                document.getElementById('dam-title').innerText = 'Dam Information';
+                document.getElementById('canal-title').innerText = 'Canal Information';
+                document.getElementById('pond-title').innerText = 'Pond Information';
+                document.getElementById('weather-label').innerText = 'Select a Weather Alert:';
+                document.getElementById('calc-button').innerText = 'Calculate Sprinklers Needed';
+            }
+        }
+
+        document.getElementById('resourceSelect').addEventListener('change', function() {
+            const selectedValue = this.value;
+            document.querySelectorAll('.resource-info').forEach(info => info.style.display = 'none');
+            if (selectedValue === 'dam') {
+                document.getElementById('damInfo').style.display = 'block';
+            } else if (selectedValue === 'canal') {
+                document.getElementById('canalInfo').style.display = 'block';
+            } else if (selectedValue === 'pond') {
+                document.getElementById('pondInfo').style.display = 'block';
+            }
+        });
+
+        function calculateSprinklers() {
+            const area = document.getElementById('areaInput').value;
+            if (area) {
+                const sprinklersNeeded = area;
+                const timingNeeded = area * 30;
+                const furrows = area / 3;
+                const hours = Math.floor(timingNeeded / 60);
+                const minutes = timingNeeded % 60;
+
+                document.getElementById('sprinklerResult').innerText = `Sprinklers Needed: ${sprinklersNeeded}`;
+                document.getElementById('timingResult').innerText = `Total Timing: ${hours} hours ${minutes} minutes`;
+                document.getElementById('furrowResult').innerText = `Number of Furrows: ${Math.round(furrows)}`;
+            } else {
+                alert('Please enter the area.');
+            }
+        }
+
+        function showWeatherAlert() {
+            const alertType = document.getElementById('weatherSelect').value;
+            let message = '';
+
+            if (alertType === 'rain') {
+                message = 'Heavy rain is expected. Please take necessary precautions to protect crops and avoid waterlogging.';
+            } else if (alertType === 'drought') {
+                message = 'Drought conditions are forecasted. Ensure efficient water usage and consider alternative irrigation methods.';
+            } else if (alertType === 'storm') {
+                message = 'Storm warning issued. Secure all irrigation equipment and be prepared for potential disruptions.';
+            }
+
+            document.getElementById('weatherAlertMessage').innerText = message;
+            document.getElementById('weatherAlertInfo').style.display = 'block';
+        }
+
+        function readAloud(id) {
+            const text = document.getElementById(id).innerText;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en'; // Change to 'ta' for Tamil if needed
+            speechSynthesis.speak(utterance);
+        }
+    </script>
+
+</body>
+</html>

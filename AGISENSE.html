@@ -1,0 +1,280 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIsense</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        #chat-container {
+            width: 450px;
+            max-width: 90%;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+        }
+
+        #chat-box {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            max-height: 300px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+        }
+
+        .message {
+            margin: 10px 0;
+            padding: 12px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: #d1f7c4;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+        }
+
+        .ai-message {
+            background-color: #f1f1f1;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        #input-container {
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            padding: 10px;
+        }
+
+        #user-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        #send-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+            align-self: center;
+            width: 50%;
+        }
+
+        #send-btn:hover {
+            background-color: #45a049;
+        }
+
+        #tamil-keyboard {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            background-color: #eeeeee;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: auto;
+        }
+
+        .tamil-key {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .tamil-key:hover {
+            background-color: #1976D2;
+        }
+
+        @media screen and (max-width: 768px) {
+            #chat-container {
+                width: 90%;
+            }
+
+            #tamil-keyboard {
+                grid-template-columns: repeat(7, 1fr);
+            }
+
+            #send-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="chat-box">
+        <!-- Messages will appear here -->
+    </div>
+    <div id="input-container">
+        <input type="text" id="user-input" placeholder="Type a message..." autofocus>
+        <div id="tamil-keyboard">
+            <!-- Tamil Keyboard Keys -->
+            <button class="tamil-key" data-char="அ">அ</button>
+            <button class="tamil-key" data-char="ஆ">ஆ</button>
+            <button class="tamil-key" data-char="இ">இ</button>
+            <button class="tamil-key" data-char="உ">உ</button>
+            <button class="tamil-key" data-char="ஊ">ஊ</button>
+            <button class="tamil-key" data-char="எ">எ</button>
+            <button class="tamil-key" data-char="ஏ">ஏ</button>
+            <button class="tamil-key" data-char="ஒ">ஒ</button>
+            <button class="tamil-key" data-char="ஓ">ஓ</button>
+            <button class="tamil-key" data-char="க">க</button>
+            <button class="tamil-key" data-char="ங">ங</button>
+            <button class="tamil-key" data-char="ச">ச</button>
+            <button class="tamil-key" data-char="ஞ">ஞ</button>
+            <button class="tamil-key" data-char="ட">ட</button>
+            <button class="tamil-key" data-char="ண">ண</button>
+            <button class="tamil-key" data-char="த">த</button>
+            <button class="tamil-key" data-char="ந">ந</button>
+            <button class="tamil-key" data-char="ப">ப</button>
+            <button class="tamil-key" data-char="ம">ம</button>
+            <button class="tamil-key" data-char="ய">ய</button>
+            <button class="tamil-key" data-char="ர">ர</button>
+            <button class="tamil-key" data-char="ல">ல</button>
+            <button class="tamil-key" data-char="வ">வ</button>
+            <button class="tamil-key" data-char="ழ">ழ</button>
+            <button class="tamil-key" data-char="ள">ள</button>
+            <button class="tamil-key" data-char="ஶ">ஶ</button>
+            <button class="tamil-key" data-char="ஜ">ஜ</button>
+            <button class="tamil-key" data-char="ஷ">ஷ</button>
+            <button class="tamil-key" data-char="ஸ">ஸ</button>
+            <button class="tamil-key" data-char="ஹ">ஹ</button>
+            <button class="tamil-key" data-char="க்ஷ">க்ஷ</button>
+            <button class="tamil-key" data-char="ற">ற</button>
+        </div>
+        <button id="send-btn">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    let userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const tamilKeys = document.querySelectorAll('.tamil-key');
+
+    let isAskingDistrict = false;
+
+    const districts = {
+        G1: ['salem', 'madurai'],
+        G2: ['trichy', 'cuddalore'],
+        G3: ['nagapattinam', 'thanjavur'],
+        GT1: ['மதுரை'],
+        GT2: ['திருச்சி'],
+        GT3: ['தஞ்சாவூர்']
+    };
+
+    const crops = {
+        G1: ['Sorghum', 'Tomato', 'Onions'],
+        G2: ['Sugarcane', 'Cotton'],
+        G3: ['Blackgram', 'Greengram', 'rice'],
+        GT1: ['சோளம்', 'தக்காளி', 'வெங்காயம்'],
+        GT2: ['கரும்பு', 'பருத்தி'],
+        GT3: ['உளுந்து', 'அரிசி']
+    };
+
+    function addMessage(message, isUser = true) {
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message');
+        messageElement.classList.add(isUser ? 'user-message' : 'ai-message');
+        messageElement.innerText = message;
+        chatBox.appendChild(messageElement);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleUserInput() {
+        const message = userInput.value.trim().toLowerCase();
+        if (message) {
+            addMessage(message);
+            userInput.value = '';
+
+            if (!isAskingDistrict) {
+                setTimeout(() => {
+                    addMessage("Hello! Which district are you from?", false);
+                    isAskingDistrict = true;
+                }, 500);
+            } else {
+                let group;
+                if (districts.G1.includes(message)) {
+                    group = 'G1';
+                } else if (districts.G2.includes(message)) {
+                    group = 'G2';
+                } else if (districts.G3.includes(message)) {
+                    group = 'G3';
+                } else if (districts.GT1.includes(message)) {
+                    group = 'GT1';
+                } else if (districts.GT2.includes(message)) {
+                    group = 'GT2';
+                } else if (districts.GT3.includes(message)) {
+                    group = 'GT3';
+                } else {
+                    group = null;
+                }
+
+                setTimeout(() => {
+                    if (message === 'rice') {
+                        window.location.href = 'thanjavur.html'; // Redirect to thanjavur.html
+                    } else if (group) {
+                        addMessage(`Thank you! You are from ${message}, which belongs to group ${group}. Suitable crops for cultivation: ${crops[group].join(', ')}.`, false);
+                    } else {
+                        addMessage("Sorry, I don't recognize that district. Please try again.", false);
+                        isAskingDistrict = false;
+                    }
+                }, 500);
+            }
+        }
+    }
+
+    // Add click event listener to each Tamil key
+    tamilKeys.forEach(key => {
+        key.addEventListener('click', () => {
+            userInput.value += key.getAttribute('data-char');
+        });
+    });
+
+    sendBtn.addEventListener('click', handleUserInput);
+
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            handleUserInput();
+        }
+    });
+</script>
+
+</body>
+</html>
